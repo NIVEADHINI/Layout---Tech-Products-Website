@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Company - Header with Logout</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Color Variables --- */
+        :root {
+            --bg-primary: #DC9AF2;          /* Header Background: Light Purple/Pink */
+            --accent-green-primary: #13B82E; /* Logout Button Green */
+            --text-dark: #1F1F1F;           /* Dark Text */
+            --text-light: #FFFFFF;          /* Light Text */
+        }
+
+        /* --- Global & Font Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .company-name { font-family: 'Inika', serif; font-weight: 700; }
+        
+        /* --- Header Styles --- */
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--bg-primary); /* Light Purple Background */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; margin-right: 30px; }
+        .logo-image { width: 150px; height: 150x; margin-right: 10px; }
+        .company-name { font-size: 24px; font-weight: 700; }
+        .search-container {
+            flex-grow: 1; max-width: 500px; display: flex;
+            background-color: var(--text-light); border-radius: 8px;
+            overflow: hidden; margin: 10px 20px;
+        }
+        .search-input { border: none; padding: 10px 15px; font-size: 16px; outline: none; flex-grow: 1; }
+        .search-button { background: none; border: none; padding: 10px 15px; cursor: pointer; font-size: 18px; color: var(--text-dark); }
+        .header-actions { display: flex; align-items: center; margin-left: auto; }
+        .action-icon { font-size: 24px; margin: 0 15px; color: var(--text-dark); }
+        
+        /* Logout Button Style (reusing Register button look) */
+        #logout-btn {
+            background-color: var(--accent-green-primary);
+            color: var(--text-light); border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        #logout-btn:hover { background-color: #0d8a24; }
+        
+        .main-nav { width: 100%; margin-top: 10px; }
+        .main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-around; font-size: 18px; font-weight: 600; }
+        .main-nav a { text-decoration: none; color: var(--text-dark); padding: 5px 10px; transition: color 0.3s; }
+        .main-nav a:hover { color: var(--text-light); }
+
+        /* --- Modal Styles (For Logout Confirmation) --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: var(--text-light); margin: 15% auto;
+            padding: 20px; border: 1px solid #888; width: 80%;
+            max-width: 400px; border-radius: 10px; text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover { color: #000; }
+        .modal-button {
+            background-color: var(--accent-green-primary); color: var(--text-light);
+            border: none; padding: 10px 20px; margin: 10px 0; border-radius: 6px;
+            cursor: pointer; width: 100%; font-weight: 600; transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-button:hover { background-color: #0d8a24; }
+
+
+        /* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+        @media (max-width: 768px) {
+            .main-header { flex-direction: column; align-items: center; }
+            .logo-container { margin-right: 0; margin-bottom: 10px; }
+            .search-container { width: 90%; max-width: 100%; order: 3; margin: 10px 0; }
+            .header-actions { margin-left: 0; order: 2; margin-bottom: 10px; }
+            .main-nav { order: 4; margin-top: 0; }
+            .main-nav ul { flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 5px 10px; }
+            
+            .company-name { font-size: 20px; }
+            .action-icon { font-size: 20px; margin: 0 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav ul { flex-direction: column; align-items: center; }
+            .main-nav li { margin: 5px 0; width: 100%; text-align: center; }
+        }
+        /* --- Imports (Assume these are linked in your main HTML) --- */
+/* .footer-company-name uses 'Inika', rest of text uses 'Inter' */
+
+/* --- Color Variables --- */
+:root {
+    --footer-bg: #DCFF16;          /* Bright Yellow */
+    --text-dark: #1F1F1F;          /* Dark Text */
+    --accent-green-primary: #13B82E; /* Green Accent for Hover/Icons */
+}
+
+/* --- Global Font Styles --- */
+.footer-company-name { font-family: 'Inika', serif; font-weight: 700; }
+.main-footer { font-family: 'Inter', sans-serif; }
+
+/* --- Footer Section Styles --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column; 
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo Column */
+.footer-logo-column {
+    flex: 1 1 200px; /* Allows flexibility */
+    margin-right: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo-image {
+    width: 150px; 
+    height: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-company-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 5px;
+}
+
+/* Navigation Columns */
+.footer-column {
+    flex: 1 1 150px; 
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.8;
+    display: block;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* Contact Us Column specifics */
+.footer-contact-us {
+    flex: 1 1 200px;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--text-dark);
+}
+
+/* Social Icons Row */
+.footer-social-row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    border-top: 1px solid rgba(31, 31, 31, 0.1);
+    padding-top: 20px;
+}
+
+.social-icons-list a {
+    margin-left: 20px;
+    color: var(--text-dark);
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-icons-list a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 768px) {
+    .footer-content {
+        justify-content: flex-start;
+    }
+    
+    .footer-logo-column {
+        flex: 1 1 100%; /* Logo takes full width */
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        align-items: center; /* Center logo elements */
+    }
+    
+    .footer-column {
+        flex: 1 1 45%; /* Two columns per row */
+        margin-right: 10px;
+        min-width: 150px;
+    }
+    
+    .footer-contact-us {
+        flex: 1 1 100%; /* Contact takes full width */
+        margin-top: 20px;
+    }
+
+    .footer-social-row {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+/* --- NOTIFICATION SECTION STYLING --- */
+
+.notification-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.notification-section h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Controls (Tabs and Buttons) */
+.notification-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    color: #555;
+}
+
+.tab-btn:hover {
+    background-color: #eee;
+}
+
+.tab-btn.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+.action-btn {
+    background-color: #dc3545; /* Red color for a key action */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.action-btn:hover {
+    background-color: #c82333;
+}
+
+/* Notification List Items */
+.notification-item {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s, border-left 0.3s;
+}
+
+.notification-item.unread {
+    background-color: #e6f7ff; /* Light blue background for unread */
+    border-left: 5px solid #007bff;
+    font-weight: 500;
+}
+
+.notification-item.read {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+}
+
+.notification-item .icon {
+    font-size: 2em;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.notification-item .content {
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+.notification-item .title {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.notification-item .message {
+    margin: 0;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.notification-item .time {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8em;
+    color: #999;
+}
+
+.read-btn {
+    background: none;
+    border: 1px solid #ccc;
+    color: #007bff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    flex-shrink: 0;
+}
+
+.notification-item.read .read-btn {
+    display: none; /* Hide the button if already read */
+}
+
+/* No Notifications Message */
+#no-notifications {
+    text-align: center;
+    padding: 50px 0;
+    font-size: 1.2em;
+    color: #888;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Media Query for Mobile */
+@media (max-width: 600px) {
+    .notification-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .tabs {
+        justify-content: space-around;
+        gap: 0;
+    }
+    .notification-item {
+        flex-wrap: wrap;
+    }
+    .notification-item .content {
+        flex-basis: 70%;
+        margin-bottom: 10px;
+    }
+    .read-btn {
+        margin-left: auto;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Company Logo" class="logo-image">
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search For" class="search-input">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="shop.html" class="action-icon"><i class="fas fa-shopping-cart"></i></a>
+            <a href="bell.html" class="action-icon"><i class="fas fa-bell"></i></a>
+            
+            <button id="logout-btn" class="register-button">Logout</button>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ab.html">About Us</a></li>
+                <li><a href="pro.html">Product</a></li>
+                <li><a href="ser.html">Service</a></li>
+                <li><a href="cont.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn logout-close-btn">&times;</span>
+            <h2>Logout Status</h2>
+            <p>You have been successfully logged out.</p>
+            <button id="confirm-logout-btn" class="modal-button">OK</button>
+        </div>
+    </div>
+    
+    <section class="notification-section">
+    <h1>Notifications</h1>
+
+    <div class="notification-controls">
+        <div class="tabs">
+            <button class="tab-btn active" data-filter="all">All (5)</button>
+            <button class="tab-btn" data-filter="unread">Unread (3)</button>
+            <button class="tab-btn" data-filter="alerts">Alerts (1)</button>
+        </div>
+        <button id="markAllReadBtn" class="action-btn">Mark All As Read</button>
+    </div>
+
+    <div class="notification-list" id="notification-list">
+        
+        <article class="notification-item unread alert" data-id="001">
+            <span class="icon">🚨</span>
+            <div class="content">
+                <h3 class="title">Security Alert: Login Attempt</h3>
+                <p class="message">Unusual login attempt detected from an unknown device in Tokyo, Japan. Please review your account activity.</p>
+                <span class="time">5 minutes ago</span>
+            </div>
+            <button class="read-btn">Mark as Read</button>
+        </article>
+
+        <article class="notification-item read system" data-id="002">
+            <span class="icon">⚙️</span>
+            <div class="content">
+                <h3 class="title">System Maintenance Complete</h3>
+                <p class="message">The platform maintenance is complete and all services are fully operational.</p>
+                <span class="time">2 hours ago</span>
+            </div>
+            <button class="read-btn">Mark as Read</button>
+        </article>
+
+        <article class="notification-item unread promo" data-id="003">
+            <span class="icon">🎁</span>
+            <div class="content">
+                <h3 class="title">New Summer Sale!</h3>
+                <p class="message">Get up to 50% off on all accessories for a limited time. Shop now!</p>
+                <span class="time">Yesterday at 10:30 AM</span>
+            </div>
+            <button class="read-btn">Mark as Read</button>
+        </article>
+        
+        <article class="notification-item unread system" data-id="004">
+            <span class="icon">💬</span>
+            <div class="content">
+                <h3 class="title">New reply to your comment</h3>
+                <p class="message">A user replied to your comment on the "Hardware Meets Elegance" blog post.</p>
+                <span class="time">3 days ago</span>
+            </div>
+            <button class="read-btn">Mark as Read</button>
+        </article>
+
+    </div>
+
+    <div id="no-notifications" class="hidden">
+        You are all caught up! No notifications to display.
+    </div>
+
+</section>
+
+
+<script>
+    // Filename: notifications.js
+
+document.addEventListener('DOMContentLoaded', () => {
+    const listContainer = document.getElementById('notification-list');
+    const markAllReadBtn = document.getElementById('markAllReadBtn');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const noNotificationsMessage = document.getElementById('no-notifications');
+
+    // Function to count and update tab labels
+    function updateCounts() {
+        const allItems = document.querySelectorAll('.notification-item');
+        const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+        const alertCount = document.querySelectorAll('.notification-item.alert.unread').length;
+
+        document.querySelector('.tab-btn[data-filter="all"]').textContent = `All (${allItems.length})`;
+        document.querySelector('.tab-btn[data-filter="unread"]').textContent = `Unread (${unreadCount})`;
+        document.querySelector('.tab-btn[data-filter="alerts"]').textContent = `Alerts (${alertCount})`;
+        
+        // Show empty message if there are no items displayed in the current filter
+        const visibleItems = Array.from(allItems).filter(item => item.style.display !== 'none');
+        if (visibleItems.length === 0 && allItems.length === 0) {
+             noNotificationsMessage.classList.remove('hidden');
+        } else if (visibleItems.length === 0) {
+             noNotificationsMessage.classList.remove('hidden');
+        } else {
+             noNotificationsMessage.classList.add('hidden');
+        }
+
+    }
+
+    // Function to apply filtering based on the active tab
+    function applyFilter(filter) {
+        const allItems = document.querySelectorAll('.notification-item');
+        
+        allItems.forEach(item => {
+            let shouldShow = false;
+
+            if (filter === 'all') {
+                shouldShow = true;
+            } else if (filter === 'unread' && item.classList.contains('unread')) {
+                shouldShow = true;
+            } else if (filter === 'alerts' && item.classList.contains('alert')) {
+                shouldShow = true;
+            }
+            
+            item.style.display = shouldShow ? 'flex' : 'none';
+        });
+
+        // Update active tab styling
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.tab-btn[data-filter="${filter}"]`).classList.add('active');
+
+        updateCounts();
+    }
+
+    // --- Event Listeners ---
+    
+    // Tab filtering
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            applyFilter(btn.getAttribute('data-filter'));
+        });
+    });
+
+    // Mark single item as read
+    listContainer.addEventListener('click', (event) => {
+        if (event.target.classList.contains('read-btn')) {
+            const item = event.target.closest('.notification-item');
+            if (item && item.classList.contains('unread')) {
+                item.classList.remove('unread');
+                item.classList.add('read');
+                // Reapply current filter to potentially hide the item
+                const activeFilter = document.querySelector('.tab-btn.active').getAttribute('data-filter');
+                applyFilter(activeFilter);
+            }
+        }
+    });
+
+    // Mark All As Read button
+    markAllReadBtn.addEventListener('click', () => {
+        const unreadItems = document.querySelectorAll('.notification-item.unread');
+        
+        unreadItems.forEach(item => {
+            item.classList.remove('unread');
+            item.classList.add('read');
+        });
+        
+        // Reapply filter (e.g., if on 'Unread' tab, everything should disappear)
+        const activeFilter = document.querySelector('.tab-btn.active').getAttribute('data-filter');
+        applyFilter(activeFilter);
+    });
+
+    // Initial setup
+    updateCounts();
+    // Default view is 'All'
+    applyFilter('all'); 
+});
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Get Elements ---
+            const logoutBtn = document.getElementById('logout-btn');
+            const logoutModal = document.getElementById('logout-modal');
+            const confirmLogoutBtn = document.getElementById('confirm-logout-btn');
+            const logoutCloseBtn = document.querySelector('.logout-close-btn');
+
+            // --- 2. Modal Utility Functions ---
+            const showModal = (modal) => { modal.style.display = 'block'; };
+            const hideModal = (modal) => { modal.style.display = 'none'; };
+
+            // --- 3. Event Listeners ---
+
+            // Event 1: Open Logout Modal when Logout button is clicked
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    showModal(logoutModal);
+                });
+            }
+
+            // Event 2: Handle Logout Confirmation and Redirection
+            if (confirmLogoutBtn) {
+                confirmLogoutBtn.addEventListener('click', () => {
+                    // REQUIRED LOGIC: Display success message (optional, as the modal text covers this)
+                    
+                    // REQUIRED REDIRECTION: Move to index.html 
+                    console.log('Logout Successful. Redirecting to index.html');
+                    window.location.href = 'index.html'; 
+                });
+            }
+
+            // Event 3: Close Logout Modal (via 'X' button)
+            if (logoutCloseBtn) {
+                logoutCloseBtn.addEventListener('click', () => {
+                    hideModal(logoutModal);
+                });
+            }
+
+            // Event 4: Close Modal when clicking outside of it
+            window.addEventListener('click', (e) => {
+                if (e.target === logoutModal) {
+                    hideModal(logoutModal);
+                }
+            });
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-logo-column">
+            <div class="footer-logo-container">
+                <img src="flogo.png" alt="Tech Company Logo" class="footer-logo-image">
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-us">
+            <h3>Contact US</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone-alt"></i> +917789879034</p>
+                <p><i class="fas fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-social-row">
+        <div class="social-icons-list">
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+</html>

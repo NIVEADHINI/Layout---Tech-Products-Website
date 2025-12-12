@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Company - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Custom Fonts */
+.company-name { font-family: 'Inika', serif; }
+.main-nav ul, .register-button, .modal-content { font-family: 'Inter', sans-serif; }
+
+/* Color Variables */
+:root {
+    --bg-primary: #DC9AF2; /* Light Purple/Pink */
+    --accent-green-primary: #13B82E; /* Dark Green */
+    --accent-yellow: #DCFF16; /* Bright Yellow */
+    --text-dark: #1F1F1F;
+    --text-light: #FFFFFF;
+    --border-color: #A0A0A0;
+}
+
+/* Base Styles */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+}
+
+/* --- Header Styles --- */
+.main-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 5%;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+}
+
+.logo-image {
+    width: 150px; /* Adjust as needed */
+    height: 150px;
+    margin-right: 10px;
+}
+
+.company-name {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.search-container {
+    flex-grow: 1;
+    max-width: 500px;
+    display: flex;
+    background-color: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 10px 20px;
+}
+
+.search-input {
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    outline: none;
+    flex-grow: 1;
+}
+
+.search-button {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.action-icon {
+    font-size: 24px;
+    margin: 0 15px;
+    color: var(--text-dark);
+}
+
+.register-button {
+    background-color: var(--accent-green-primary);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.register-button:hover {
+    background-color: #0d8a24;
+}
+
+.main-nav {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--text-light);
+}
+
+/* --- Modal Styles --- */
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: var(--text-light);
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-button {
+    background-color: var(--accent-green-primary);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    margin: 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.modal-button:hover {
+    background-color: #0d8a24;
+}
+
+.modal-link {
+    color: var(--accent-green-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.modal-link:hover {
+    text-decoration: underline;
+}
+
+.modal-content input[type="email"],
+.modal-content input[type="password"],
+.modal-content input[type="text"] {
+    width: calc(100% - 24px);
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.back-link {
+    display: block;
+    margin-top: 15px;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover {
+    color: #000;
+}
+
+/* --- Media Queries (Responsiveness) --- */
+
+/* Tablet and smaller (Max 768px) */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .logo-container {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .search-container {
+        width: 90%;
+        max-width: 100%;
+        margin: 10px 0;
+        order: 3; /* Move search below the logo/actions */
+    }
+
+    .header-actions {
+        margin-left: 0;
+        order: 2;
+        margin-bottom: 10px;
+    }
+
+    .main-nav {
+        order: 4;
+        margin-top: 0;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav li {
+        margin: 5px 10px;
+    }
+
+    .company-name {
+        font-size: 20px;
+    }
+    
+    .action-icon {
+        font-size: 20px;
+        margin: 0 10px;
+    }
+}
+
+/* Mobile (Max 480px) */
+@media (max-width: 480px) {
+    .main-nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-nav li {
+        margin: 5px 0;
+        width: 100%;
+        text-align: center;
+    }
+}
+/* --- Fonts (Assuming Inika for headlines, Inter for body text) --- */
+.hero-headline { font-family: 'Inika', serif; font-weight: 700; }
+.hero-subtext, .cta-button { font-family: 'Inter', sans-serif; }
+
+/* --- Color Variables --- */
+:root {
+    --text-light: #FFFFFF;
+    --text-dark: #1F1F1F;
+    --cta-orange: #E9822E;   /* Let's Start button color */
+    --hero-bg-dark: #200030; /* Primary dark background base */
+}
+
+/* --- Hero Section Layout --- */
+.hero-section {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px 20px; /* Padding for the bottom content */
+    background-color: var(--text-light); /* Main background is white/light */
+}
+
+.hero-content-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    /* No border-radius or shadow on the wrapper, as the pieces are separate */
+}
+
+/* --- Left Side: Text and CTA (Dark Banner Background) --- */
+.hero-text-container {
+    flex: 1.2; /* Slightly more space for the text */
+    padding: 60px 40px;
+    color: var(--text-light);
+    
+    /* 1. Dark Background Color as Fallback */
+    background-color: var(--hero-bg-dark); 
+    
+    /* 2. Image Overlay Effect (for the dots/lines) */
+    background-image: 
+        linear-gradient(to top right, rgba(32, 0, 48, 0.7), rgba(32, 0, 48, 0.9)), /* Dark Gradient Overlay */
+        url('iban.jpg'); /* Replace with a subtle network background image or texture */
+    background-size: cover;
+    background-position: center;
+    
+    border-radius: 10px 0 0 0; /* Match the subtle rounding on top-left */
+}
+
+.hero-headline {
+    font-size: 3.5em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-subtext {
+    font-size: 1.3em;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    max-width: 90%; 
+}
+
+.cta-button {
+    background-color: var(--cta-orange);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #c76a26;
+}
+
+/* --- Right Side: Robot Image Container (Light Background) --- */
+.hero-image-container {
+    flex: 1; /* Less flexible than the text */
+    display: flex;
+    align-items: flex-start; /* Align image to the top of its content box */
+    justify-content: center;
+    background-color: var(--text-light);
+    padding: 15px; /* Padding creates the light space around the image */
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    max-height: 400px; 
+    object-fit: cover;
+    border-radius: 10px; /* The subtle rounding on the robot image container */
+    /* Add a subtle shadow for the "lifted" effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+}
+
+
+/* --- Footer/Social Links & Dotted Line --- */
+.hero-footer-links {
+    display: flex;
+    justify-content: flex-end; /* Align social icons to the right corner */
+    align-items: center;
+    padding-top: 20px;
+    position: relative;
+    z-index: 1; 
+    
+    /* DOTTED LINE APPROXIMATION */
+    /* Note: The exact curved dotted line is often an SVG or background image. */
+    /* This uses a large background image to represent the space it takes up */
+    background: 
+        url('path/to/dotted-arrow.png') no-repeat left 10px; 
+    background-size: 40%; /* Adjust size based on your dotted arrow image */
+}
+
+.social-icons {
+    /* Ensure social icons are aligned to the right */
+    margin-left: auto; 
+    padding-right: 15px; 
+}
+
+.social-icons .social-link {
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.social-icons .social-link:hover {
+    color: var(--cta-orange);
+}
+
+
+/* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 900px) {
+    .hero-content-wrapper {
+        flex-direction: column; /* Stack the text and image vertically */
+    }
+
+    .hero-text-container {
+        order: 1; /* Place text block below the image on mobile */
+        border-radius: 0 0 0 0; 
+        text-align: center;
+        padding: 40px 30px;
+    }
+    
+    .hero-subtext {
+        max-width: 100%;
+    }
+
+    .hero-image-container {
+        order: -1; /* Move image to the top on mobile/tablet */
+        padding: 0;
+    }
+    
+    .hero-image {
+        border-radius: 0;
+        max-height: 300px;
+    }
+
+    .hero-footer-links {
+        justify-content: center; /* Center social icons on mobile */
+        background-position: center;
+        background-size: 80%; /* Dotted line takes more width */
+    }
+}
+/* Styling for the new image-based social icons */
+.social-icon-img {
+    width: 60px; /* Set the desired width */
+    height: 60px; /* Set the desired height */
+    vertical-align: middle; /* Helps align the image if text is nearby */
+}
+
+/* You will also need to update the color rule if you want hover effects */
+/* Since images cannot be easily recolored with CSS like Font Awesome icons, */
+/* you may need separate hover images or use CSS filters (complex). */
+
+/* Keep the spacing rule for the links */
+.social-icons .social-link {
+    margin-left: 20px;
+}
+</style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Company Logo" class="logo-image">        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search For" class="search-input">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="#" class="action-icon"><i class="fas fa-shopping-cart"></i></a>
+            <a href="#" class="action-icon"><i class="fas fa-bell"></i></a>
+            <button id="register-btn" class="register-button" style="font-family: 'Inter', sans-serif;">Register</button>
+        </div>
+        <nav class="main-nav">
+            <ul style="font-family: 'Inter', sans-serif;">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Product</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content" style="font-family: 'Inter', sans-serif;">
+            <span class="close-btn">&times;</span>
+            <h2>Register Free</h2>
+            <p>Please choose an option to continue:</p>
+            <button id="login-choice-btn" class="modal-button">Login</button>
+            <p>
+                Don't have an account? 
+                <a href="#" id="create-account-link" class="modal-link">Create an Account</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content" style="font-family: 'Inter', sans-serif;">
+            <span class="close-btn login-close-btn">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="modal-button">Login</button>
+            </form>
+            <a href="#" class="back-link">← Back to Register Free</a>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content" style="font-family: 'Inter', sans-serif;">
+            <span class="close-btn signup-close-btn">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Confirm Password" required>
+                <button type="submit" class="modal-button">Sign Up</button>
+            </form>
+            <a href="#" class="back-link">← Back to Register Free</a>
+        </div>
+    </div>
+
+    <section class="hero-section">
+    <div class="hero-content-wrapper">
+        
+        <div class="hero-text-container">
+            <h2 class="hero-headline">Startup Tech Product</h2>
+            <p class="hero-subtext">
+                This speaks directly to what tech founders and engineers care about: speed, reliability, and growth
+            </p>
+            
+            <button id="cta-button" class="cta-button">Let's Start</button>
+        </div>
+
+        <div class="hero-image-container">
+            <img 
+                src="in1.png" 
+                alt="AI Robot waving, symbolizing speed and technology" 
+                class="hero-image"
+            >
+        </div>
+
+    </div>
+    
+    <div class="hero-footer-links">
+        <div class="social-icons">
+    <img src="tw.jpg" alt="Twitter Icon" class="social-icon-img">
+<img src="ins.jpg" alt="LinkedIn Icon" class="social-icon-img">
+<img src="face.jpg" alt="Facebook Icon" class="social-icon-img">
+        </div>
+    </div>
+</section>
+    
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // Get the Call-to-Action button element by its ID
+    const ctaButton = document.getElementById('cta-button');
+
+    // Attach the click event listener
+    if (ctaButton) {
+        ctaButton.addEventListener('click', (event) => {
+            event.preventDefault(); // Stop default form submission/link behavior
+
+            // *** Requested Logic: Redirect to home.html ***
+            console.log("Redirecting to home.html after 'Let's Start' click.");
+            window.location.href = 'home.html'; 
+        });
+    }
+});
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    // 1. Get Elements
+    const registerBtn = document.getElementById('register-btn');
+    const registerModal = document.getElementById('register-modal');
+    const loginChoiceBtn = document.getElementById('login-choice-btn');
+    const createAccountLink = document.getElementById('create-account-link');
+    
+    const loginModal = document.getElementById('login-modal');
+    const signupModal = document.getElementById('signup-modal');
+    
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+
+    // Get all close buttons and back links
+    const closeBtns = document.querySelectorAll('.close-btn');
+    const backLinks = document.querySelectorAll('.back-link');
+
+    // 2. Modal Utility Functions
+    const showModal = (modal) => {
+        modal.style.display = 'block';
+    };
+    
+    const hideModal = (modal) => {
+        modal.style.display = 'none';
+    };
+
+    // 3. Event Listeners for Opening/Closing
+
+    // Open Register Modal
+    registerBtn.addEventListener('click', () => {
+        showModal(registerModal);
+    });
+
+    // Close Modals (X buttons)
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            hideModal(e.target.closest('.modal'));
+        });
+    });
+
+    // Close Modals (Click outside)
+    window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+            hideModal(e.target);
+        }
+    });
+
+    // Link: Register Choice -> Login Modal
+    loginChoiceBtn.addEventListener('click', () => {
+        hideModal(registerModal);
+        showModal(loginModal);
+    });
+
+    // Link: Register Choice -> Sign Up Modal
+    createAccountLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        hideModal(registerModal);
+        showModal(signupModal);
+    });
+    
+    // Link: Back to Register Choice Modal
+    backLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            hideModal(e.target.closest('.modal'));
+            showModal(registerModal);
+        });
+    });
+
+    // 4. Form Submission Logic
+
+    // Login Form Submission
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // In a real application, you would send this data to a server
+        
+        // **Requested Logic:** Show success message and redirect
+        alert('Login Successful!'); 
+        window.location.href = 'home.html'; // Redirects to home.html
+    });
+
+    // Sign Up Form Submission
+    signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // In a real application, you would send this data to a server
+        
+        // **Requested Logic:** Show success message and redirect
+        alert('Sign Up Successful! Welcome.');
+        window.location.href = 'home.html'; // Redirects to home.html
+    });
+});
+    </script>
+</body>
+</html>

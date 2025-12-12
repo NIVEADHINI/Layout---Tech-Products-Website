@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Company - Header with Logout</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Color Variables --- */
+        :root {
+            --bg-primary: #DC9AF2;          /* Header Background: Light Purple/Pink */
+            --accent-green-primary: #13B82E; /* Logout Button Green */
+            --text-dark: #1F1F1F;           /* Dark Text */
+            --text-light: #FFFFFF;          /* Light Text */
+        }
+
+        /* --- Global & Font Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .company-name { font-family: 'Inika', serif; font-weight: 700; }
+        
+        /* --- Header Styles --- */
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--bg-primary); /* Light Purple Background */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; margin-right: 30px; }
+        .logo-image { width: 150px; height: 150x; margin-right: 10px; }
+        .company-name { font-size: 24px; font-weight: 700; }
+        .search-container {
+            flex-grow: 1; max-width: 500px; display: flex;
+            background-color: var(--text-light); border-radius: 8px;
+            overflow: hidden; margin: 10px 20px;
+        }
+        .search-input { border: none; padding: 10px 15px; font-size: 16px; outline: none; flex-grow: 1; }
+        .search-button { background: none; border: none; padding: 10px 15px; cursor: pointer; font-size: 18px; color: var(--text-dark); }
+        .header-actions { display: flex; align-items: center; margin-left: auto; }
+        .action-icon { font-size: 24px; margin: 0 15px; color: var(--text-dark); }
+        
+        /* Logout Button Style (reusing Register button look) */
+        #logout-btn {
+            background-color: var(--accent-green-primary);
+            color: var(--text-light); border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        #logout-btn:hover { background-color: #0d8a24; }
+        
+        .main-nav { width: 100%; margin-top: 10px; }
+        .main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-around; font-size: 18px; font-weight: 600; }
+        .main-nav a { text-decoration: none; color: var(--text-dark); padding: 5px 10px; transition: color 0.3s; }
+        .main-nav a:hover { color: var(--text-light); }
+
+        /* --- Modal Styles (For Logout Confirmation) --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: var(--text-light); margin: 15% auto;
+            padding: 20px; border: 1px solid #888; width: 80%;
+            max-width: 400px; border-radius: 10px; text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover { color: #000; }
+        .modal-button {
+            background-color: var(--accent-green-primary); color: var(--text-light);
+            border: none; padding: 10px 20px; margin: 10px 0; border-radius: 6px;
+            cursor: pointer; width: 100%; font-weight: 600; transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-button:hover { background-color: #0d8a24; }
+
+
+        /* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+        @media (max-width: 768px) {
+            .main-header { flex-direction: column; align-items: center; }
+            .logo-container { margin-right: 0; margin-bottom: 10px; }
+            .search-container { width: 90%; max-width: 100%; order: 3; margin: 10px 0; }
+            .header-actions { margin-left: 0; order: 2; margin-bottom: 10px; }
+            .main-nav { order: 4; margin-top: 0; }
+            .main-nav ul { flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 5px 10px; }
+            
+            .company-name { font-size: 20px; }
+            .action-icon { font-size: 20px; margin: 0 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav ul { flex-direction: column; align-items: center; }
+            .main-nav li { margin: 5px 0; width: 100%; text-align: center; }
+        }
+        /* --- Imports (Assume these are linked in your main HTML) --- */
+/* .footer-company-name uses 'Inika', rest of text uses 'Inter' */
+
+/* --- Color Variables --- */
+:root {
+    --footer-bg: #DCFF16;          /* Bright Yellow */
+    --text-dark: #1F1F1F;          /* Dark Text */
+    --accent-green-primary: #13B82E; /* Green Accent for Hover/Icons */
+}
+
+/* --- Global Font Styles --- */
+.footer-company-name { font-family: 'Inika', serif; font-weight: 700; }
+.main-footer { font-family: 'Inter', sans-serif; }
+
+/* --- Footer Section Styles --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column; 
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo Column */
+.footer-logo-column {
+    flex: 1 1 200px; /* Allows flexibility */
+    margin-right: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo-image {
+    width: 150px; 
+    height: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-company-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 5px;
+}
+
+/* Navigation Columns */
+.footer-column {
+    flex: 1 1 150px; 
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.8;
+    display: block;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* Contact Us Column specifics */
+.footer-contact-us {
+    flex: 1 1 200px;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--text-dark);
+}
+
+/* Social Icons Row */
+.footer-social-row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    border-top: 1px solid rgba(31, 31, 31, 0.1);
+    padding-top: 20px;
+}
+
+.social-icons-list a {
+    margin-left: 20px;
+    color: var(--text-dark);
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-icons-list a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 768px) {
+    .footer-content {
+        justify-content: flex-start;
+    }
+    
+    .footer-logo-column {
+        flex: 1 1 100%; /* Logo takes full width */
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        align-items: center; /* Center logo elements */
+    }
+    
+    .footer-column {
+        flex: 1 1 45%; /* Two columns per row */
+        margin-right: 10px;
+        min-width: 150px;
+    }
+    
+    .footer-contact-us {
+        flex: 1 1 100%; /* Contact takes full width */
+        margin-top: 20px;
+    }
+
+    .footer-social-row {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+/* --- PAYMENT SECTION STYLING --- */
+
+.payment-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.payment-section h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.checkout-grid {
+    display: flex;
+    gap: 40px;
+}
+
+/* Left Column: Forms */
+.checkout-form-container {
+    flex: 3; /* Takes up 60% of the space */
+}
+
+.checkout-form-container h2 {
+    color: #007bff;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.billing-form, .payment-form {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.half-width {
+    width: calc(50% - 7.5px); /* Allows two fields per row with gap */
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Payment Options */
+.payment-options {
+    width: 100%;
+}
+
+.payment-option {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.card-details {
+    padding-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px dashed #eee;
+    margin-top: 10px;
+}
+
+/* Right Column: Summary */
+.order-summary-container {
+    flex: 2; /* Takes up 40% of the space */
+    background-color: #f8f8f8;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+.order-items {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.summary-breakdown {
+    padding-bottom: 15px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.total-line {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+    padding-top: 10px;
+    border-top: 2px solid #ccc;
+    margin-top: 10px;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #28a745; /* Success Green */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.place-order-btn:hover {
+    background-color: #1e7e34;
+}
+
+.error-message {
+    color: red;
+    margin-top: 10px;
+    font-weight: bold;
+    display: none;
+}
+
+.success-message {
+    color: green;
+    margin-top: 15px;
+    font-weight: bold;
+    display: none;
+    text-align: center;
+}
+
+/* Media Query for Mobile Responsiveness */
+@media (max-width: 850px) {
+    .checkout-grid {
+        flex-direction: column;
+    }
+    .half-width {
+        width: 100%;
+    }
+    .billing-form, .payment-form {
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Company Logo" class="logo-image">
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search For" class="search-input">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="shop.html" class="action-icon"><i class="fas fa-shopping-cart"></i></a>
+            <a href="bell.html" class="action-icon"><i class="fas fa-bell"></i></a>
+            
+            <button id="logout-btn" class="register-button">Logout</button>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ab.html">About Us</a></li>
+                <li><a href="pro.html">Product</a></li>
+                <li><a href="ser.html">Service</a></li>
+                <li><a href="cont.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn logout-close-btn">&times;</span>
+            <h2>Logout Status</h2>
+            <p>You have been successfully logged out.</p>
+            <button id="confirm-logout-btn" class="modal-button">OK</button>
+        </div>
+    </div>
+    
+<section class="payment-section">
+    <h1>Secure Checkout</h1>
+
+    <div class="checkout-grid">
+        
+        <div class="checkout-form-container">
+            <h2>1. Billing & Shipping</h2>
+            <form id="billingForm" class="billing-form">
+                
+                <div class="form-group half-width">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group half-width">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address1">Street Address</label>
+                    <input type="text" id="address1" required>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="city">City</label>
+                    <input type="text" id="city" required>
+                </div>
+                <div class="form-group half-width">
+                    <label for="zipCode">Zip/Postal Code</label>
+                    <input type="text" id="zipCode" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="shipping-same-as-billing">
+                    <label for="shipping-same-as-billing">Shipping address same as billing</label>
+                </div>
+                
+            </form>
+
+            <h2>2. Payment Method</h2>
+            <form id="paymentForm" class="payment-form">
+                
+                <div class="payment-options">
+                    <div class="payment-option">
+                        <input type="radio" id="creditCard" name="paymentMethod" value="card" checked>
+                        <label for="creditCard">Credit/Debit Card</label>
+                        <div class="card-details">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="XXXX XXXX XXXX XXXX" required>
+                            </div>
+                            <div class="form-group half-width">
+                                <label for="expiry">Expiry (MM/YY)</label>
+                                <input type="text" id="expiry" placeholder="01/26" required>
+                            </div>
+                            <div class="form-group half-width">
+                                <label for="cvc">CVC</label>
+                                <input type="text" id="cvc" placeholder="123" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-option">
+                        <input type="radio" id="paypal" name="paymentMethod" value="paypal">
+                        <label for="paypal">PayPal</label>
+                    </div>
+                </div>
+
+                <div id="payment-error" class="error-message"></div>
+                
+            </form>
+        </div>
+
+        <div class="order-summary-container">
+            <h2>3. Order Review</h2>
+            
+            <div class="order-items" id="order-items-list">
+                <div class="summary-item">
+                    <span>Premium Wireless Headphones (x2)</span>
+                    <span>$99.98</span>
+                </div>
+                <div class="summary-item">
+                    <span>Luxury Leather Wallet (x1)</span>
+                    <span>$120.00</span>
+                </div>
+            </div>
+
+            <div class="summary-breakdown">
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="review-subtotal">$219.98</span>
+                </div>
+                <div class="summary-line">
+                    <span>Shipping</span>
+                    <span id="review-shipping">Free</span>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Order Total</span>
+                    <span id="review-total">$219.98</span>
+                </div>
+            </div>
+            
+            <button id="placeOrderBtn" class="place-order-btn">Place Order ($219.98)</button>
+            <div id="order-success" class="success-message"></div>
+        </div>
+
+    </div>
+</section>
+
+
+<script>
+    // Filename: pay.js
+
+document.addEventListener('DOMContentLoaded', () => {
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const paymentForm = document.getElementById('paymentForm');
+    const billingForm = document.getElementById('billingForm');
+    const paymentError = document.getElementById('payment-error');
+    const orderSuccess = document.getElementById('order-success');
+    const cardDetails = document.querySelector('.card-details');
+    
+    // --- Utility Functions ---
+
+    // Function to format card number with spaces
+    document.getElementById('cardNumber').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^\d]/g, '').match(/.{1,4}/g)?.join(' ') || '';
+    });
+
+    // Function to show/hide card details based on radio button selection
+    paymentForm.addEventListener('change', (e) => {
+        if (e.target.name === 'paymentMethod') {
+            cardDetails.style.display = (e.target.value === 'card') ? 'flex' : 'none';
+        }
+    });
+    
+    // --- Validation Logic ---
+
+    function validateForms() {
+        let valid = true;
+        paymentError.style.display = 'none';
+
+        // 1. Check Billing Form Validity (using browser's built-in validation for simplicity)
+        if (!billingForm.checkValidity()) {
+            valid = false;
+            // Trigger native validation messages
+            billingForm.reportValidity();
+            return valid;
+        }
+
+        // 2. Check Payment Form Validity
+        const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+        
+        if (selectedMethod === 'card') {
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const expiry = document.getElementById('expiry').value;
+            const cvc = document.getElementById('cvc').value;
+            
+            if (cardNumber.length !== 16 || isNaN(cardNumber)) {
+                paymentError.textContent = 'Invalid Card Number.';
+                valid = false;
+            } else if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+                paymentError.textContent = 'Invalid Expiry Date (MM/YY).';
+                valid = false;
+            } else if (cvc.length !== 3 || isNaN(cvc)) {
+                paymentError.textContent = 'Invalid CVC.';
+                valid = false;
+            }
+        }
+        
+        if (!valid) {
+            paymentError.style.display = 'block';
+        }
+        return valid;
+    }
+
+    // --- Order Placement ---
+
+    placeOrderBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        
+        if (validateForms()) {
+            // Disable button during processing
+            placeOrderBtn.disabled = true;
+            placeOrderBtn.textContent = 'Processing...';
+
+            // Simulate server request delay
+            setTimeout(() => {
+                // In a real application, you'd send data via fetch() here.
+
+                // Success simulation
+                paymentError.style.display = 'none';
+                orderSuccess.textContent = 'Order Placed Successfully! Thank you.';
+                orderSuccess.style.display = 'block';
+                
+                // You would typically redirect the user to an order confirmation page here
+                // window.location.href = "confirmation.html";
+
+                // For demo: restore button and clear forms after delay
+                placeOrderBtn.textContent = 'Order Confirmed';
+                placeOrderBtn.style.backgroundColor = '#1e7e34'; 
+                billingForm.reset();
+                paymentForm.reset();
+                
+            }, 2000); 
+        }
+    });
+
+    // Initialize display of card details
+    cardDetails.style.display = (document.getElementById('creditCard').checked) ? 'flex' : 'none';
+});
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Get Elements ---
+            const logoutBtn = document.getElementById('logout-btn');
+            const logoutModal = document.getElementById('logout-modal');
+            const confirmLogoutBtn = document.getElementById('confirm-logout-btn');
+            const logoutCloseBtn = document.querySelector('.logout-close-btn');
+
+            // --- 2. Modal Utility Functions ---
+            const showModal = (modal) => { modal.style.display = 'block'; };
+            const hideModal = (modal) => { modal.style.display = 'none'; };
+
+            // --- 3. Event Listeners ---
+
+            // Event 1: Open Logout Modal when Logout button is clicked
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    showModal(logoutModal);
+                });
+            }
+
+            // Event 2: Handle Logout Confirmation and Redirection
+            if (confirmLogoutBtn) {
+                confirmLogoutBtn.addEventListener('click', () => {
+                    // REQUIRED LOGIC: Display success message (optional, as the modal text covers this)
+                    
+                    // REQUIRED REDIRECTION: Move to index.html 
+                    console.log('Logout Successful. Redirecting to index.html');
+                    window.location.href = 'index.html'; 
+                });
+            }
+
+            // Event 3: Close Logout Modal (via 'X' button)
+            if (logoutCloseBtn) {
+                logoutCloseBtn.addEventListener('click', () => {
+                    hideModal(logoutModal);
+                });
+            }
+
+            // Event 4: Close Modal when clicking outside of it
+            window.addEventListener('click', (e) => {
+                if (e.target === logoutModal) {
+                    hideModal(logoutModal);
+                }
+            });
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-logo-column">
+            <div class="footer-logo-container">
+                <img src="flogo.png" alt="Tech Company Logo" class="footer-logo-image">
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-us">
+            <h3>Contact US</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone-alt"></i> +917789879034</p>
+                <p><i class="fas fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-social-row">
+        <div class="social-icons-list">
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+</html>

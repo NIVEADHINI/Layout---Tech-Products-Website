@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Company - Header with Logout</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Color Variables --- */
+        :root {
+            --bg-primary: #DC9AF2;          /* Header Background: Light Purple/Pink */
+            --accent-green-primary: #13B82E; /* Logout Button Green */
+            --text-dark: #1F1F1F;           /* Dark Text */
+            --text-light: #FFFFFF;          /* Light Text */
+        }
+
+        /* --- Global & Font Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .company-name { font-family: 'Inika', serif; font-weight: 700; }
+        
+        /* --- Header Styles --- */
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--bg-primary); /* Light Purple Background */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; margin-right: 30px; }
+        .logo-image { width: 150px; height: 150x; margin-right: 10px; }
+        .company-name { font-size: 24px; font-weight: 700; }
+        .search-container {
+            flex-grow: 1; max-width: 500px; display: flex;
+            background-color: var(--text-light); border-radius: 8px;
+            overflow: hidden; margin: 10px 20px;
+        }
+        .search-input { border: none; padding: 10px 15px; font-size: 16px; outline: none; flex-grow: 1; }
+        .search-button { background: none; border: none; padding: 10px 15px; cursor: pointer; font-size: 18px; color: var(--text-dark); }
+        .header-actions { display: flex; align-items: center; margin-left: auto; }
+        .action-icon { font-size: 24px; margin: 0 15px; color: var(--text-dark); }
+        
+        /* Logout Button Style (reusing Register button look) */
+        #logout-btn {
+            background-color: var(--accent-green-primary);
+            color: var(--text-light); border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        #logout-btn:hover { background-color: #0d8a24; }
+        
+        .main-nav { width: 100%; margin-top: 10px; }
+        .main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-around; font-size: 18px; font-weight: 600; }
+        .main-nav a { text-decoration: none; color: var(--text-dark); padding: 5px 10px; transition: color 0.3s; }
+        .main-nav a:hover { color: var(--text-light); }
+
+        /* --- Modal Styles (For Logout Confirmation) --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: var(--text-light); margin: 15% auto;
+            padding: 20px; border: 1px solid #888; width: 80%;
+            max-width: 400px; border-radius: 10px; text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover { color: #000; }
+        .modal-button {
+            background-color: var(--accent-green-primary); color: var(--text-light);
+            border: none; padding: 10px 20px; margin: 10px 0; border-radius: 6px;
+            cursor: pointer; width: 100%; font-weight: 600; transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-button:hover { background-color: #0d8a24; }
+
+
+        /* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+        @media (max-width: 768px) {
+            .main-header { flex-direction: column; align-items: center; }
+            .logo-container { margin-right: 0; margin-bottom: 10px; }
+            .search-container { width: 90%; max-width: 100%; order: 3; margin: 10px 0; }
+            .header-actions { margin-left: 0; order: 2; margin-bottom: 10px; }
+            .main-nav { order: 4; margin-top: 0; }
+            .main-nav ul { flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 5px 10px; }
+            
+            .company-name { font-size: 20px; }
+            .action-icon { font-size: 20px; margin: 0 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav ul { flex-direction: column; align-items: center; }
+            .main-nav li { margin: 5px 0; width: 100%; text-align: center; }
+        }
+        /* --- Imports (Assume these are linked in your main HTML) --- */
+/* .footer-company-name uses 'Inika', rest of text uses 'Inter' */
+
+/* --- Color Variables --- */
+:root {
+    --footer-bg: #DCFF16;          /* Bright Yellow */
+    --text-dark: #1F1F1F;          /* Dark Text */
+    --accent-green-primary: #13B82E; /* Green Accent for Hover/Icons */
+}
+
+/* --- Global Font Styles --- */
+.footer-company-name { font-family: 'Inika', serif; font-weight: 700; }
+.main-footer { font-family: 'Inter', sans-serif; }
+
+/* --- Footer Section Styles --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column; 
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo Column */
+.footer-logo-column {
+    flex: 1 1 200px; /* Allows flexibility */
+    margin-right: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo-image {
+    width: 150px; 
+    height: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-company-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 5px;
+}
+
+/* Navigation Columns */
+.footer-column {
+    flex: 1 1 150px; 
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.8;
+    display: block;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* Contact Us Column specifics */
+.footer-contact-us {
+    flex: 1 1 200px;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--text-dark);
+}
+
+/* Social Icons Row */
+.footer-social-row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    border-top: 1px solid rgba(31, 31, 31, 0.1);
+    padding-top: 20px;
+}
+
+.social-icons-list a {
+    margin-left: 20px;
+    color: var(--text-dark);
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-icons-list a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 768px) {
+    .footer-content {
+        justify-content: flex-start;
+    }
+    
+    .footer-logo-column {
+        flex: 1 1 100%; /* Logo takes full width */
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        align-items: center; /* Center logo elements */
+    }
+    
+    .footer-column {
+        flex: 1 1 45%; /* Two columns per row */
+        margin-right: 10px;
+        min-width: 150px;
+    }
+    
+    .footer-contact-us {
+        flex: 1 1 100%; /* Contact takes full width */
+        margin-top: 20px;
+    }
+
+    .footer-social-row {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+/* ASSUMPTION: The following CSS variables are already defined in a global :root block:
+    --text-dark
+    --border-color (or similar light border color)
+    --text-light (for card backgrounds)
+*/
+
+/* --- Global Font Styles --- */
+/* Assuming a bold serif font for the main headline, like Inika or similar */
+.features-headline { 
+    font-family: 'Inika', serif; 
+    font-weight: 700; 
+    font-size: 2.5em;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+}
+
+/* --- Features Section Layout --- */
+.features-section {
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Feature Grid */
+.feature-cards-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Four equal columns */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Individual Feature Card */
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-image-container {
+    background-color: var(--text-light); /* White background for the image area */
+    border: 1px solid var(--border-color, #E0E0E0); /* Light border */
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 250px; /* Constrain card width */
+    height: auto;
+    overflow: hidden;
+}
+
+.feature-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px; /* Slight rounding inside the container */
+}
+
+.feature-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+/* Descriptive Text Block */
+.features-description {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.features-description p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.4em;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* --- Media Query for Responsiveness --- */
+@media (max-width: 1024px) {
+    .feature-cards-wrapper {
+        grid-template-columns: repeat(2, 1fr); /* Two columns on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .features-headline {
+        font-size: 2em;
+    }
+    .feature-cards-wrapper {
+        grid-template-columns: 1fr; /* Single column on phones */
+    }
+    .features-description p {
+        font-size: 1.2em;
+    }
+}
+/* ASSUMPTION: Global CSS variables are defined elsewhere, including:
+    --accent-orange
+    --text-dark
+    --text-light
+    --border-color (if used for context section)
+*/
+
+/* --- Global Font Styles --- */
+.product-context-section-combined h3 { 
+    font-family: 'Inika', serif; 
+    font-weight: 700; 
+}
+.product-context-section-combined p {
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Section Layout --- */
+.product-context-section-combined {
+    padding: 30px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-context-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 900px;
+    margin: 60px auto; /* Separates the two blocks vertically */
+    position: relative;
+}
+
+/* --- 1. Product Image Area --- */
+.product-image-area {
+    position: relative;
+    z-index: 2; 
+    flex-shrink: 0;
+    width: 45%; 
+    max-width: 400px;
+}
+
+.context-product-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.2));
+}
+
+/* --- 2. Description Arrow Block (Standard Layout - Block 1) --- */
+.description-arrow-block {
+    position: relative;
+    z-index: 1; 
+    background-color: var(--accent-orange, #FF7F00); /* Fallback color included */
+    color: var(--text-light);
+    padding: 30px 40px 30px 100px; 
+    text-align: left;
+    margin-left: -50px; 
+    
+    /* Shape: Trapezoid/arrow shape pointing RIGHT */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%, 15% 50%); 
+    height: 180px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-model-name {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.product-description {
+    font-size: 1em;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+/* ========================================================= */
+/* --- REVERSE LAYOUT MODIFICATIONS (Block 2) --- */
+/* ========================================================= */
+
+.product-context-wrapper.reverse-layout {
+    flex-direction: row-reverse; /* Flips the image and text blocks */
+}
+
+/* Arrow Block adjustment for reverse layout */
+.product-context-wrapper.reverse-layout .description-arrow-block {
+    padding: 30px 100px 30px 40px; /* Swap left/right padding */
+    text-align: right;
+    margin-right: -50px; /* Pulls the block back under the watch image */
+    margin-left: 0;
+    
+    /* Shape: Trapezoid/arrow shape pointing LEFT */
+    clip-path: polygon(0 0, 100% 0, 85% 50%, 100% 100%, 0% 100%);
+}
+
+
+/* --- Media Query for Responsiveness --- */
+@media (max-width: 768px) {
+    .product-context-wrapper {
+        flex-direction: column;
+        max-width: 90%;
+        margin: 30px auto; /* Adjust margin for smaller screens */
+    }
+
+    .product-image-area {
+        width: 60%;
+        margin-bottom: -10px;
+        z-index: 2;
+    }
+
+    .description-arrow-block {
+        width: 100%;
+        margin-left: 0; 
+        margin-right: 0;
+        padding: 20px;
+        text-align: center;
+        /* Reset clip-path for cleaner mobile look (rectangle) */
+        clip-path: none; 
+        border-radius: 10px;
+        height: auto;
+        z-index: 1;
+    }
+    
+    /* Ensure the reverse layout also stacks correctly */
+    .product-context-wrapper.reverse-layout {
+        flex-direction: column;
+    }
+}    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Company Logo" class="logo-image">
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search For" class="search-input">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="shop.html" class="action-icon"><i class="fas fa-shopping-cart"></i></a>
+            <a href="bell.html" class="action-icon"><i class="fas fa-bell"></i></a>
+            
+            <button id="logout-btn" class="register-button">Logout</button>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ab.html">About Us</a></li>
+                <li><a href="pro.html">Product</a></li>
+                <li><a href="ser.html">Service</a></li>
+                <li><a href="cont.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn logout-close-btn">&times;</span>
+            <h2>Logout Status</h2>
+            <p>You have been successfully logged out.</p>
+            <button id="confirm-logout-btn" class="modal-button">OK</button>
+        </div>
+    </div>
+    
+<section class="features-section">
+    <div class="features-header">
+        <h2 class="features-headline">Why Choose Us</h2>
+    </div>
+
+    <div class="feature-cards-wrapper">
+        
+        <div class="feature-card">
+            <div class="card-image-container">
+                <img src="hp1.png" alt="Magnetic Charging Cable" class="feature-image">
+            </div>
+            <p class="feature-title">Magnetic Charging Cable</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="card-image-container">
+                <img src="hp2.png" alt="Extra Silicon Strap" class="feature-image">
+            </div>
+            <p class="feature-title">Extra Silicon Strap</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="card-image-container">
+                <img src="hp3.png" alt="Quick Start Guide" class="feature-image">
+            </div>
+            <p class="feature-title">Quick Start Guide</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="card-image-container">
+                <img src="hp4.png" alt="Fitness Tracker" class="feature-image">
+            </div>
+            <p class="feature-title">Fitness Tracker</p>
+        </div>
+        
+    </div>
+
+    <div class="features-description">
+        <p>
+            Pulsex Pro Isn't just a smartwatch- it's your personal coach, health monitor,
+            and digital assistant all in one sleek device. Build for those who demand
+            more from their tech, it helps you stay connected,
+        </p>
+    </div>
+</section>
+
+<section class="product-context-section-combined">
+    
+    <div class="product-context-wrapper">
+        
+        <div class="product-image-area">
+            <img src="hc1.png" alt="Xiaomi Watch S3 Front/Top View" class="context-product-image">
+        </div>
+
+        <div class="description-arrow-block">
+            <h3 class="product-model-name">Xiaomi Watch S3 1.43” AMOLED Smartwatch</h3>
+            <p class="product-description">
+                Features a 1.43” AMOLED display with 600 nits brightness and sharp 326 ppi, ideal for crisp visuals in outdoor lighting. Offers LTE connectivity, allowing for phone-free calls and data.
+            </p>
+        </div>
+        
+    </div>
+    
+    <div class="product-context-wrapper reverse-layout">
+        
+        <div class="product-image-area">
+            <img src="hc2.png" alt="Xiaomi Watch S3 Back View" class="context-product-image">
+        </div>
+
+        <div class="description-arrow-block">
+            <h3 class="product-model-name">Xiaomi Watch S3 1.43” AMOLED Smartwatch</h3>
+            <p class="product-description">
+                Packs a 520mAh battery and adaptive refresh rate to balance performance and longevity. It’s a feature-rich choice, especially if you want a stylish LTE-ready wearable.
+            </p>
+        </div>
+
+    </div>
+</section>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Get Elements ---
+            const logoutBtn = document.getElementById('logout-btn');
+            const logoutModal = document.getElementById('logout-modal');
+            const confirmLogoutBtn = document.getElementById('confirm-logout-btn');
+            const logoutCloseBtn = document.querySelector('.logout-close-btn');
+
+            // --- 2. Modal Utility Functions ---
+            const showModal = (modal) => { modal.style.display = 'block'; };
+            const hideModal = (modal) => { modal.style.display = 'none'; };
+
+            // --- 3. Event Listeners ---
+
+            // Event 1: Open Logout Modal when Logout button is clicked
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    showModal(logoutModal);
+                });
+            }
+
+            // Event 2: Handle Logout Confirmation and Redirection
+            if (confirmLogoutBtn) {
+                confirmLogoutBtn.addEventListener('click', () => {
+                    // REQUIRED LOGIC: Display success message (optional, as the modal text covers this)
+                    
+                    // REQUIRED REDIRECTION: Move to index.html 
+                    console.log('Logout Successful. Redirecting to index.html');
+                    window.location.href = 'index.html'; 
+                });
+            }
+
+            // Event 3: Close Logout Modal (via 'X' button)
+            if (logoutCloseBtn) {
+                logoutCloseBtn.addEventListener('click', () => {
+                    hideModal(logoutModal);
+                });
+            }
+
+            // Event 4: Close Modal when clicking outside of it
+            window.addEventListener('click', (e) => {
+                if (e.target === logoutModal) {
+                    hideModal(logoutModal);
+                }
+            });
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-logo-column">
+            <div class="footer-logo-container">
+                <img src="flogo.png" alt="Tech Company Logo" class="footer-logo-image">
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-us">
+            <h3>Contact US</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone-alt"></i> +917789879034</p>
+                <p><i class="fas fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-social-row">
+        <div class="social-icons-list">
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Company - Header with Logout</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- Color Variables --- */
+        :root {
+            --bg-primary: #DC9AF2;          /* Header Background: Light Purple/Pink */
+            --accent-green-primary: #13B82E; /* Logout Button Green */
+            --text-dark: #1F1F1F;           /* Dark Text */
+            --text-light: #FFFFFF;          /* Light Text */
+        }
+
+        /* --- Global & Font Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+        .company-name { font-family: 'Inika', serif; font-weight: 700; }
+        
+        /* --- Header Styles --- */
+        .main-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: var(--bg-primary); /* Light Purple Background */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .logo-container { display: flex; align-items: center; margin-right: 30px; }
+        .logo-image { width: 150px; height: 150x; margin-right: 10px; }
+        .company-name { font-size: 24px; font-weight: 700; }
+        .search-container {
+            flex-grow: 1; max-width: 500px; display: flex;
+            background-color: var(--text-light); border-radius: 8px;
+            overflow: hidden; margin: 10px 20px;
+        }
+        .search-input { border: none; padding: 10px 15px; font-size: 16px; outline: none; flex-grow: 1; }
+        .search-button { background: none; border: none; padding: 10px 15px; cursor: pointer; font-size: 18px; color: var(--text-dark); }
+        .header-actions { display: flex; align-items: center; margin-left: auto; }
+        .action-icon { font-size: 24px; margin: 0 15px; color: var(--text-dark); }
+        
+        /* Logout Button Style (reusing Register button look) */
+        #logout-btn {
+            background-color: var(--accent-green-primary);
+            color: var(--text-light); border: none; padding: 10px 20px;
+            border-radius: 6px; cursor: pointer; font-weight: 600;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        #logout-btn:hover { background-color: #0d8a24; }
+        
+        .main-nav { width: 100%; margin-top: 10px; }
+        .main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-around; font-size: 18px; font-weight: 600; }
+        .main-nav a { text-decoration: none; color: var(--text-dark); padding: 5px 10px; transition: color 0.3s; }
+        .main-nav a:hover { color: var(--text-light); }
+
+        /* --- Modal Styles (For Logout Confirmation) --- */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: var(--text-light); margin: 15% auto;
+            padding: 20px; border: 1px solid #888; width: 80%;
+            max-width: 400px; border-radius: 10px; text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover { color: #000; }
+        .modal-button {
+            background-color: var(--accent-green-primary); color: var(--text-light);
+            border: none; padding: 10px 20px; margin: 10px 0; border-radius: 6px;
+            cursor: pointer; width: 100%; font-weight: 600; transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .modal-button:hover { background-color: #0d8a24; }
+
+
+        /* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+        @media (max-width: 768px) {
+            .main-header { flex-direction: column; align-items: center; }
+            .logo-container { margin-right: 0; margin-bottom: 10px; }
+            .search-container { width: 90%; max-width: 100%; order: 3; margin: 10px 0; }
+            .header-actions { margin-left: 0; order: 2; margin-bottom: 10px; }
+            .main-nav { order: 4; margin-top: 0; }
+            .main-nav ul { flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 5px 10px; }
+            
+            .company-name { font-size: 20px; }
+            .action-icon { font-size: 20px; margin: 0 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav ul { flex-direction: column; align-items: center; }
+            .main-nav li { margin: 5px 0; width: 100%; text-align: center; }
+        }
+        /* --- Imports (Assume these are linked in your main HTML) --- */
+/* .footer-company-name uses 'Inika', rest of text uses 'Inter' */
+
+/* --- Color Variables --- */
+:root {
+    --footer-bg: #DCFF16;          /* Bright Yellow */
+    --text-dark: #1F1F1F;          /* Dark Text */
+    --accent-green-primary: #13B82E; /* Green Accent for Hover/Icons */
+}
+
+/* --- Global Font Styles --- */
+.footer-company-name { font-family: 'Inika', serif; font-weight: 700; }
+.main-footer { font-family: 'Inter', sans-serif; }
+
+/* --- Footer Section Styles --- */
+.main-footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5%;
+    display: flex;
+    flex-direction: column; 
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo Column */
+.footer-logo-column {
+    flex: 1 1 200px; /* Allows flexibility */
+    margin-right: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo-image {
+    width: 150px; 
+    height: 150px;
+    margin-bottom: 10px;
+}
+
+.footer-company-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 5px;
+}
+
+/* Navigation Columns */
+.footer-column {
+    flex: 1 1 150px; 
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.8;
+    display: block;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* Contact Us Column specifics */
+.footer-contact-us {
+    flex: 1 1 200px;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i {
+    margin-right: 10px;
+    color: var(--text-dark);
+}
+
+/* Social Icons Row */
+.footer-social-row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    border-top: 1px solid rgba(31, 31, 31, 0.1);
+    padding-top: 20px;
+}
+
+.social-icons-list a {
+    margin-left: 20px;
+    color: var(--text-dark);
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-icons-list a:hover {
+    color: var(--accent-green-primary);
+}
+
+/* --- Media Query for Responsiveness (Tablet/Mobile) --- */
+@media (max-width: 768px) {
+    .footer-content {
+        justify-content: flex-start;
+    }
+    
+    .footer-logo-column {
+        flex: 1 1 100%; /* Logo takes full width */
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        align-items: center; /* Center logo elements */
+    }
+    
+    .footer-column {
+        flex: 1 1 45%; /* Two columns per row */
+        margin-right: 10px;
+        min-width: 150px;
+    }
+    
+    .footer-contact-us {
+        flex: 1 1 100%; /* Contact takes full width */
+        margin-top: 20px;
+    }
+
+    .footer-social-row {
+        justify-content: center; /* Center social icons on mobile */
+    }
+}
+/* --- CONTACT SECTION STYLING --- */
+
+.contact-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7f7; /* Light background for the section area */
+}
+
+/* Header Styling */
+.contact-section header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-section h1 {
+    font-size: 2.5em;
+    color: #333;
+    margin-top: 0;
+}
+
+.contact-section header p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+/* Content Layout (Form + Info) */
+.contact-content {
+    display: flex;
+    gap: 40px;
+}
+
+/* Form Container Styling */
+.contact-form-container {
+    flex: 2; /* Takes up 2/3 of the space */
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form-container h2 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-size: 1em;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.success-message {
+    color: green;
+    font-size: 1em;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Info Container Styling */
+.contact-info-container {
+    flex: 1; /* Takes up 1/3 of the space */
+}
+
+.contact-info-container h2 {
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.info-card {
+    background-color: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #007bff;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.info-card .icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.info-card h3 {
+    display: inline-block;
+    color: #007bff;
+    margin: 0 0 5px 0;
+}
+
+.info-card p {
+    margin: 0;
+    color: #666;
+}
+
+.info-card a {
+    color: #666;
+    text-decoration: none;
+}
+
+.info-card a:hover {
+    color: #007bff;
+}
+
+.map-placeholder {
+    height: 200px;
+    background-color: #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Media Query for Responsiveness (Mobile) */
+@media (max-width: 768px) {
+    .contact-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .contact-form-container,
+    .contact-info-container {
+        flex: auto;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="logo.png" alt="Tech Company Logo" class="logo-image">
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search For" class="search-input">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-actions">
+            <a href="shop.html" class="action-icon"><i class="fas fa-shopping-cart"></i></a>
+            <a href="bell.html" class="action-icon"><i class="fas fa-bell"></i></a>
+            
+            <button id="logout-btn" class="register-button">Logout</button>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="ab.html">About Us</a></li>
+                <li><a href="pro.html">Product</a></li>
+                <li><a href="ser.html">Service</a></li>
+                <li><a href="cont.html">Contact</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn logout-close-btn">&times;</span>
+            <h2>Logout Status</h2>
+            <p>You have been successfully logged out.</p>
+            <button id="confirm-logout-btn" class="modal-button">OK</button>
+        </div>
+    </div>
+    
+<section class="contact-section">
+    <header>
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you! Please fill out the form or use the contact details provided below.</p>
+    </header>
+
+    <div class="contact-content">
+        <div class="contact-form-container">
+            <h2>Send a Message</h2>
+            <form id="contactForm" action="#" method="POST">
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="example@company.com">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Inquiry about services">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+                    <div class="error-message" id="messageError"></div>
+                </div>
+
+                <button type="submit" id="submitBtn">Send Message</button>
+                <div class="success-message" id="successMessage"></div>
+
+            </form>
+        </div>
+
+        <div class="contact-info-container">
+            <h2>Our Details</h2>
+            
+            <div class="info-card">
+                <span class="icon">📧</span>
+                <h3>Email</h3>
+                <p><a href="mailto:info@yourcompany.com">info@yourcompany.com</a></p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">📞</span>
+                <h3>Phone</h3>
+                <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+            </div>
+
+            <div class="info-card">
+                <span class="icon">📍</span>
+                <h3>Office Address</h3>
+                <p>123 Business Lane, Suite 400<br>City, State, 90210</p>
+            </div>
+          <div class="map-placeholder">
+    <img src="map.jpg" alt="Map Pin Location Icon" style="width: 250px; height: 250px;">
+</div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Filename: contact.js
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Select the form and the success message container
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Stop the browser from submitting the form normally
+        
+        // Reset all error and success messages
+        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+        successMessage.textContent = '';
+        
+        let isValid = true;
+
+        // --- Validation Logic ---
+
+        // 1. Validate Name
+        const nameInput = document.getElementById('name');
+        if (nameInput.value.trim().length < 2) {
+            document.getElementById('nameError').textContent = 'Please enter your full name (at least 2 characters).';
+            isValid = false;
+        }
+
+        // 2. Validate Email
+        const emailInput = document.getElementById('email');
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Standard email regex
+        if (!emailPattern.test(emailInput.value.trim())) {
+            document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+            isValid = false;
+        }
+
+        // 3. Validate Message
+        const messageInput = document.getElementById('message');
+        if (messageInput.value.trim().length < 10) {
+            document.getElementById('messageError').textContent = 'Your message must be at least 10 characters long.';
+            isValid = false;
+        }
+        
+        // Note: Subject validation is omitted here as it's required in HTML, but can be added if needed.
+
+        // --- Submission Logic ---
+        if (isValid) {
+            // Replace this block with actual AJAX (fetch or XMLHttpRequest) call to a server endpoint
+            
+            console.log('Form data is valid. Simulating successful submission...');
+            
+            // Show success message, clear form, and provide user feedback
+            successMessage.textContent = 'Message sent successfully! We will contact you soon.';
+            form.reset();
+            
+            // Optional: Disable button briefly to prevent double-clicks
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                // successMessage.textContent = ''; // Optionally clear success message after a delay
+            }, 3000);
+        }
+    });
+});
+
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Get Elements ---
+            const logoutBtn = document.getElementById('logout-btn');
+            const logoutModal = document.getElementById('logout-modal');
+            const confirmLogoutBtn = document.getElementById('confirm-logout-btn');
+            const logoutCloseBtn = document.querySelector('.logout-close-btn');
+
+            // --- 2. Modal Utility Functions ---
+            const showModal = (modal) => { modal.style.display = 'block'; };
+            const hideModal = (modal) => { modal.style.display = 'none'; };
+
+            // --- 3. Event Listeners ---
+
+            // Event 1: Open Logout Modal when Logout button is clicked
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    showModal(logoutModal);
+                });
+            }
+
+            // Event 2: Handle Logout Confirmation and Redirection
+            if (confirmLogoutBtn) {
+                confirmLogoutBtn.addEventListener('click', () => {
+                    // REQUIRED LOGIC: Display success message (optional, as the modal text covers this)
+                    
+                    // REQUIRED REDIRECTION: Move to index.html 
+                    console.log('Logout Successful. Redirecting to index.html');
+                    window.location.href = 'index.html'; 
+                });
+            }
+
+            // Event 3: Close Logout Modal (via 'X' button)
+            if (logoutCloseBtn) {
+                logoutCloseBtn.addEventListener('click', () => {
+                    hideModal(logoutModal);
+                });
+            }
+
+            // Event 4: Close Modal when clicking outside of it
+            window.addEventListener('click', (e) => {
+                if (e.target === logoutModal) {
+                    hideModal(logoutModal);
+                }
+            });
+        });
+    </script>
+
+</body>
+<footer class="main-footer">
+    <div class="footer-content">
+        
+        <div class="footer-logo-column">
+            <div class="footer-logo-container">
+                <img src="flogo.png" alt="Tech Company Logo" class="footer-logo-image">
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#">About US</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Testimonial</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Webians</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-column">
+            <h3>Links</h3>
+            <ul>
+                <li><a href="#">Course</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">All in ond</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column footer-contact-us">
+            <h3>Contact US</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone-alt"></i> +917789879034</p>
+                <p><i class="fas fa-envelope"></i> nazer2000@gmail</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-social-row">
+        <div class="social-icons-list">
+            <a href="#"><i class="fab fa-google"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+    </div>
+</footer>
+</html>
